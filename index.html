@@ -58,6 +58,44 @@
     
     
     
+    /* ===== Thumb-zone mobile navigation ===== */
+    #thumbBar,#thumbSheet,#thumbScrim{display:none}
+    @media (max-width:1023px){
+      body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+      #thumbBar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:50;
+        padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(255,253,249,.95);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+        border-top:1px solid rgba(14,27,58,.14);box-shadow:0 -8px 24px -16px rgba(14,27,58,.35)!important}
+      #thumbBar :is(a,button){all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;cursor:pointer;
+        font:600 11px/1.1 'Lora',Georgia,serif;color:#3B3027;-webkit-tap-highlight-color:transparent;border-radius:14px}
+      #thumbBar :is(a,button):focus-visible{outline:2px solid #F7941D;outline-offset:1px}
+      #thumbBar :is(a,button):active{transform:scale(.94)}
+      #thumbBar svg{width:22px;height:22px}
+      #thumbBar .tq{position:relative;margin-top:-22px}
+      #thumbBar .tq .tqc{width:58px;height:58px;border-radius:50%!important;display:grid;place-items:center;background:#C2410C;color:#fff;box-shadow:0 8px 20px -6px rgba(194,65,12,.7)!important;border:3px solid #FFFDF9}
+      #thumbBar .tq .tqb{position:absolute;top:-2px;right:calc(50% - 34px);min-width:20px;height:20px;padding:0 5px;border-radius:10px!important;background:#0E1B3A;color:#fff;font:700 11px/20px sans-serif;text-align:center}
+      #thumbBar .tq .tqb[data-n="0"]{display:none}
+      #thumbBar .on{color:#C2410C}
+      #thumbBar .wa{color:#15803D}
+      a[aria-label="Chat with Prime Wood Products on WhatsApp"]{display:none!important}
+      #glassToggle{bottom:calc(84px + env(safe-area-inset-bottom))!important;left:12px!important}
+      .fixed[class*="bottom-20"],.fixed[class*="bottom-5"][class*="left-1/2"]{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+      [class*="bottom-3 left-3 right-3"]{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+      #mobileMenuBtn{display:none!important}
+      #thumbScrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(14,27,58,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+      #thumbScrim.open{opacity:1;pointer-events:auto}
+      #thumbSheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:56;max-height:78vh;overflow:auto;background:#FFFDF9;border-radius:22px 22px 0 0!important;
+        padding:10px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;box-shadow:0 -20px 40px -20px rgba(14,27,58,.5)!important}
+      #thumbSheet.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+      #thumbSheet .grab{width:44px;height:5px;border-radius:3px!important;background:#D9CBB8;margin:2px auto 12px}
+      #thumbSheet h2{font:700 18px/1.2 'Fraunces','Playfair Display',serif;color:#0E1B3A;margin:0 4px 10px}
+      #thumbSheet .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      #thumbSheet .grid2 a{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:14px!important;border:1px solid #E9DFD0;background:#fff;color:#2B231D;font-weight:600;font-size:15px}
+      #thumbSheet .row{display:flex;gap:8px;margin-top:10px}
+      #thumbSheet .row a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px!important;font-weight:700;font-size:15px}
+      #thumbSheet .row .w{background:#15803D;color:#fff}#thumbSheet .row .c{background:#0E1B3A;color:#fff}
+      #thumbSheet .close{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:14px!important;border:1px solid #E9DFD0;background:transparent;font-weight:600;color:#3B3027}
+    }
+    @media (max-width:1023px) and (prefers-reduced-motion: reduce){#thumbSheet,#thumbScrim{transition:none!important}}
     /* ===== Intent personalisation ===== */
     #intentBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:4px}
     #intentBar .il{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5A4D42;margin-right:2px}
@@ -321,6 +359,41 @@
 <body class="antialiased selection:bg-flame/30 selection:text-espresso overflow-x-hidden">
   <div id="glassAmbient" aria-hidden="true"></div>
   <div id="filmGrain" aria-hidden="true"></div>
+  <nav id="thumbBar" aria-label="Quick navigation">
+    <a href="#top" data-tb="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+    <a href="#catalog" data-tb="catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 16l9 4 9-4"/></svg><span>Products</span></a>
+    <button type="button" class="tq" id="thumbQuote" aria-label="Open quote basket"><span class="tqc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span class="tqb" id="thumbQuoteN" data-n="0"></span><span>Quote</span></button>
+    <a class="wa" href="https://wa.me/919946733377?text=Hello%20Prime%20Wood%20Products%2C%20I%27d%20like%20a%20plywood%20quotation." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>WhatsApp</span></a>
+    <button type="button" id="thumbMenu" aria-haspopup="dialog" aria-expanded="false" aria-controls="thumbSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span></button>
+  </nav>
+  <div id="thumbScrim" aria-hidden="true"></div>
+  <div id="thumbSheet" role="dialog" aria-modal="true" aria-labelledby="thumbSheetTitle" aria-hidden="true">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="thumbSheetTitle">Go to</h2>
+    <div class="grid2"><a href="#catalog">Products</a><a href="#specs">Specifications</a><a href="#applications">Applications</a><a href="#kitchen-guide">Kitchen guide</a><a href="#gallery">Gallery</a><a href="#standards">Standards</a><a href="#export">Export</a><a href="#updates">Updates</a><a href="#about">About us</a><a href="#faq">FAQ</a></div>
+    <div class="row"><a class="w" href="https://wa.me/919946733377" target="_blank" rel="noopener">WhatsApp</a><a class="c" href="tel:+919946733377">Call</a></div>
+    <div class="row"><a class="c" href="#order" style="background:#C2410C">Request a quote</a></div>
+    <button type="button" class="close" id="thumbSheetClose">Close</button>
+  </div>
+  <script>(function(){var sh=document.getElementById('thumbSheet'),sc=document.getElementById('thumbScrim'),mb=document.getElementById('thumbMenu'),last=null;
+ if(!document.getElementById('top')){var t=document.createElement('span');t.id='top';document.body.insertBefore(t,document.body.firstChild)}
+ function open(){last=document.activeElement;sh.classList.add('open');sc.classList.add('open');sh.setAttribute('aria-hidden','false');mb.setAttribute('aria-expanded','true');setTimeout(function(){var f=sh.querySelector('a');f&&f.focus({preventScroll:true})},50)}
+ function close(){sh.classList.remove('open');sc.classList.remove('open');sh.setAttribute('aria-hidden','true');mb.setAttribute('aria-expanded','false')}
+ mb.addEventListener('click',function(){sh.classList.contains('open')?close():open()});sc.addEventListener('click',close);
+ document.getElementById('thumbSheetClose').addEventListener('click',function(){close();last&&last.focus&&last.focus()});
+ sh.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open')){close();mb.focus()}});
+ var sy=null;sh.addEventListener('touchstart',function(e){sy=e.touches[0].clientY},{passive:true});sh.addEventListener('touchmove',function(e){if(sy!==null&&e.touches[0].clientY-sy>70&&sh.scrollTop<=0){sy=null;close()}},{passive:true});
+ document.getElementById('thumbQuote').addEventListener('click',function(){var b=document.getElementById('openQuoteDrawerBtn');b&&b.click()});
+ var src=document.getElementById('basketCountBadge'),dst=document.getElementById('thumbQuoteN');
+ function sync(){if(!src)return;var n=parseInt(src.textContent,10)||0;dst.textContent=n?n:'';dst.dataset.n=n}
+ sync();src&&window.MutationObserver&&new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true});
+ var home=document.querySelector('#thumbBar [data-tb="home"]'),prod=document.querySelector('#thumbBar [data-tb="catalog"]'),cat=document.getElementById('catalog');
+ function mark(){if(!cat)return;var r=cat.getBoundingClientRect(),inCat=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;prod.classList.toggle('on',inCat);home.classList.toggle('on',scrollY<400)}
+ addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});mark();
+})();
+</script>
+
   <button id="glassToggle" type="button" aria-label="Glass effect: On. Tap to change"><span class="gdot"></span><span id="glassLbl">Style: Bento</span></button>
   <script>(function(){var h=document.documentElement,modes=['bento','brutal','glass','classic'],names={bento:'Bento',brutal:'Brutal',glass:'Glass',classic:'Classic'},m='bento';
   try{var v=localStorage.getItem('ppcStyle');if(modes.indexOf(v)>-1)m=v}catch(e){}
