@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth style-brutal glass-off">
+<html lang="en" class="scroll-smooth style-bento glass-off">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,6 +56,43 @@
     @media (prefers-reduced-motion: reduce){#introSplash{display:none}}
 
     
+    
+    /* ===== Bento section (all styles) ===== */
+    .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media(min-width:768px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:16px}}
+    .bento>.bt{position:relative;overflow:hidden;background:#FFFDF9;border:1px solid #E9DFD0;border-radius:24px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;color:#2B231D}
+    .bento .bt h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;line-height:1.2}
+    .bento .bt p{font-size:.9rem;line-height:1.5;color:#5A4D42}
+    .bento .bt .big{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:2.6rem;line-height:1;color:#C2410C}
+    .bento .bt svg{width:100%;height:auto;max-height:120px}
+    .bento .b-hero{grid-column:span 2;background:#C2410C;border-color:#C2410C;color:#FFF8F0}
+    .bento .b-hero p{color:#FFE9D6}.bento .b-hero h3{font-size:1.5rem}
+    .bento .b-wide{grid-column:span 2}
+    @media(max-width:767px){.bento .b-tall{grid-column:span 2}}
+    @media(min-width:768px){.bento .b-hero{grid-row:span 2}.bento .b-tall{grid-row:span 2}}
+    .bento .tag{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#C2410C}
+    .bento .b-hero .tag{color:#FFE9D6}
+    @media (hover:hover){.bento>.bt{transition:transform .2s ease}.bento>.bt:hover{transform:translateY(-3px)}}
+    @media (prefers-reduced-motion: reduce){.bento>.bt{transition:none}}
+    /* ===== Expressive Minimalism theme ===== */
+    html.style-bento body{background:#F7F2EA!important}
+    html.style-bento section:is(.bg-white,.bg-alabaster),html.style-bento section[class*="bg-parchment"],html.style-bento section.bg-orange-50\/70{background-color:#F7F2EA!important}
+    html.style-bento section{border-bottom-color:#E9DFD0!important;padding-top:4.5rem;padding-bottom:4.5rem}
+    html.style-bento :is(.bg-white.rounded-2xl,.rounded-2xl.bg-white,.rounded-xl.bg-white){background:#FFFDF9!important;border-color:#E9DFD0!important;border-radius:24px!important;box-shadow:none!important}
+    html.style-bento :is(.border-sand,.border-orange-100){border-color:#E9DFD0!important}
+    html.style-bento header.sticky{background:rgba(247,242,234,.96)!important;border-bottom-color:#E9DFD0!important}
+    /* single bold accent: rust */
+    html.style-bento :is(.bg-gurjan,.bg-flame){background-color:#C2410C!important}
+    html.style-bento .bg-gurjanDark{background-color:#9A3412!important}
+    html.style-bento .text-gurjan{color:#C2410C!important}
+    html.style-bento :is(.bg-gurjan\/10,.bg-gurjan\/20){background-color:rgba(194,65,12,.10)!important}
+    html.style-bento .border-t-gurjan{border-top-color:#C2410C!important}
+    /* dark bands become warm espresso */
+    html.style-bento :is(#export,#about,section[aria-label="Key product features"]){background:#2B231D!important}
+    html.style-bento :is(.text-slate-500,.text-slate-600){color:#5A4D42!important}
+    html.style-bento #glassAmbient{display:none!important}
+    html.style-bento #glassToggle{background:#FFFDF9;border:1px solid #E9DFD0;-webkit-backdrop-filter:none;backdrop-filter:none}
+
     /* ===== Tactile Brutalism ===== */
     html.style-brutal{--ink:#0E1B3A;--paper:#F6F4EE}
     html.style-brutal body{background-color:var(--paper)!important;background-image:
@@ -210,13 +247,13 @@
 </head>
 <body class="antialiased selection:bg-flame/30 selection:text-espresso overflow-x-hidden">
   <div id="glassAmbient" aria-hidden="true"></div>
-  <button id="glassToggle" type="button" aria-label="Glass effect: On. Tap to change"><span class="gdot"></span><span id="glassLbl">Style: Brutal</span></button>
-  <script>(function(){var h=document.documentElement,modes=['brutal','glass','classic'],names={brutal:'Brutal',glass:'Glass',classic:'Classic'},m='brutal';
+  <button id="glassToggle" type="button" aria-label="Glass effect: On. Tap to change"><span class="gdot"></span><span id="glassLbl">Style: Bento</span></button>
+  <script>(function(){var h=document.documentElement,modes=['bento','brutal','glass','classic'],names={bento:'Bento',brutal:'Brutal',glass:'Glass',classic:'Classic'},m='bento';
   try{var v=localStorage.getItem('ppcStyle');if(modes.indexOf(v)>-1)m=v}catch(e){}
-  function apply(x){h.classList.remove('style-brutal','glass-on','glass-soft','glass-off','glass-auto');
-   if(x==='brutal')h.classList.add('style-brutal','glass-off');else if(x==='glass')h.classList.add('glass-on','glass-auto');else h.classList.add('glass-off');
+  function apply(x){h.classList.remove('style-bento','style-brutal','glass-on','glass-soft','glass-off','glass-auto');
+   if(x==='bento')h.classList.add('style-bento','glass-off');else if(x==='brutal')h.classList.add('style-brutal','glass-off');else if(x==='glass')h.classList.add('glass-on','glass-auto');else h.classList.add('glass-off');
    var l=document.getElementById('glassLbl'),b=document.getElementById('glassToggle');if(l)l.textContent='Style: '+names[x];if(b)b.setAttribute('aria-label','Site style: '+names[x]+'. Tap to change')}
-  apply(m);document.getElementById('glassToggle').addEventListener('click',function(){m=modes[(modes.indexOf(m)+1)%3];apply(m);try{localStorage.setItem('ppcStyle',m)}catch(e){}})})();</script>
+  apply(m);document.getElementById('glassToggle').addEventListener('click',function(){m=modes[(modes.indexOf(m)+1)%4];apply(m);try{localStorage.setItem('ppcStyle',m)}catch(e){}})})();</script>
 
   <div id="introSplash" aria-hidden="true">
     <div class="il"><img id="introLogo" alt=""></div>
@@ -381,6 +418,54 @@
           <li class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-amber-300 shrink-0"></i>Borer &amp; termite protection</li>
           <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0"></i>Okuma &amp; Gurjan faces</li>
         </ul>
+      </div>
+    </section>
+
+
+    <!-- Bento overview -->
+    <section id="overview" class="py-14 lg:py-20 border-b border-sand bg-alabaster" aria-labelledby="overviewTitle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-flame mb-2">At a glance</p>
+        <h2 id="overviewTitle" class="font-display text-3xl sm:text-4xl font-bold text-espresso mb-8">Plywood, made simply well.</h2>
+        <div class="bento">
+          <div class="bt b-hero">
+            <span class="tag">Our factory</span>
+            <svg viewBox="0 0 240 120" aria-hidden="true" style="color:#FFE9D6"><g stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 100h200"/><path d="M34 100V58l30-18v18l30-18v18l30-18v60"/><path d="M124 100V44h52v56"/><path d="M188 100V30h14v70"/>
+              <path d="M190 22c4-6 10-6 14-12"/><path d="M44 78h10M74 78h10M104 78h10M136 60h12M156 60h12M136 78h12M156 78h12"/></g></svg>
+            <div><h3>Made in our own factory at Perumbavoor, Kerala</h3><p>For furniture manufacturers, interior designers and architects, with every sheet from our own press line.</p></div>
+          </div>
+          <div class="bt b-tall">
+            <span class="tag">Grades</span>
+            <svg viewBox="0 0 120 120" aria-hidden="true" style="color:#C2410C"><g stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 46l46-22 46 22-46 22z"/><path d="M14 60l46 22 46-22"/><path d="M14 74l46 22 46-22"/><path d="M14 46v28M106 46v28"/></g></svg>
+            <div><h3>MR &amp; BWR Grade</h3><p>Both to IS 303. BWR Grade is chemically dipped for kitchens, wardrobes and humid rooms.</p></div>
+          </div>
+          <div class="bt">
+            <span class="tag">Thickness</span>
+            <div class="big">6–19<span style="font-size:1.1rem"> mm</span></div>
+            <p>±0.5 mm tolerance on every sheet.</p>
+          </div>
+          <div class="bt">
+            <span class="tag">Faces</span>
+            <svg viewBox="0 0 120 70" aria-hidden="true" style="color:#C2410C"><g stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="10" width="46" height="50" rx="6"/><path d="M16 22c8 4 22 4 30 0M16 34c8 4 22 4 30 0M16 46c8 4 22 4 30 0"/>
+              <rect x="66" y="10" width="46" height="50" rx="6"/><path d="M74 20c10 10 10 30 0 40M88 20c10 10 10 30 0 40M102 20c4 8 4 26 0 34"/></g></svg>
+            <p><strong>Okuma</strong> or <strong>Gurjan</strong> face, in Semi-Hardwood, Alternate and Full Red.</p>
+          </div>
+          <div class="bt b-wide">
+            <span class="tag">Export</span>
+            <svg viewBox="0 0 240 90" aria-hidden="true" style="color:#2B231D"><g stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 70h220"/><path d="M28 70l10-18h150l14 18"/><rect x="52" y="30" width="34" height="22"/><rect x="88" y="30" width="34" height="22"/><rect x="124" y="30" width="34" height="22"/><rect x="70" y="10" width="34" height="20"/>
+              <path d="M10 82c12-6 24 6 36 0s24 6 36 0 24 6 36 0 24 6 36 0 24 6 36 0"/></g></svg>
+            <div><h3>FOB Cochin Port</h3><p>20 ft and 40 ft containers, with invoice, packing list, bill of lading and certificate of origin.</p></div>
+          </div>
+          <div class="bt b-wide" style="background:#F1E7DA">
+            <span class="tag">Get a quote</span>
+            <div><h3>Tell us the grade, face and thickness.</h3><p>We'll reply with a quotation on WhatsApp or email.</p></div>
+            <a href="#order" class="inline-flex w-max items-center gap-2 px-4 py-2.5 rounded-xl bg-gurjan text-white text-sm font-semibold">Start an enquiry →</a>
+          </div>
+        </div>
       </div>
     </section>
 
