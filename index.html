@@ -58,6 +58,17 @@
     
     
     
+    /* ===== Intent personalisation ===== */
+    #intentBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:4px}
+    #intentBar .il{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5A4D42;margin-right:2px}
+    #intentBar button{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid #D9CBB8;background:rgba(255,255,255,.75);color:#2B231D;cursor:pointer}
+    #intentBar button[aria-pressed="true"]{background:#0E1B3A;border-color:#0E1B3A;color:#fff}
+    #intentBar button:focus-visible{outline:2px solid #F7941D;outline-offset:2px}
+    #intentNote{font-size:12px;color:#5A4D42;width:100%}
+    #intentNote button{all:unset;cursor:pointer;text-decoration:underline;color:inherit}
+    .intent-swap{animation:intentIn .45s ease both}
+    @keyframes intentIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion: reduce){.intent-swap{animation:none}}
     /* ===== Typography as architecture ===== */
     :root{--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
     main :is(h1,h2),section :is(h1,h2),#overviewTitle{font-family:'Fraunces','Playfair Display',Georgia,serif!important;
@@ -419,20 +430,20 @@
           <div class="lg:col-span-6 space-y-6">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-flame/30 text-xs font-semibold text-flameDark uppercase tracking-wider shadow-xs">
               <span class="w-2 h-2 rounded-full bg-flame"></span>
-              Plywood Manufacturer &bull; Perumbavoor, Kerala &bull; Exporting Worldwide
+              <span id="heroEyebrow">Plywood Manufacturer &bull; Perumbavoor, Kerala &bull; Exporting Worldwide</span>
             </div>
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso leading-[1.15] tracking-tight">
+            <h1 id="heroTitle" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso leading-[1.15] tracking-tight">
               Architectural Plywood Built to <span class="brand-text">International Standards.</span>
             </h1>
-            <p class="text-base sm:text-lg text-bark leading-relaxed max-w-xl">
+            <p id="heroLead" class="text-base sm:text-lg text-bark leading-relaxed max-w-xl">
               MR Grade and BWR Grade plywood to IS 303, in Semi-Hardwood, Alternate and Full Red Hardwood categories with Okuma or Gurjan faces. Manufactured by <strong class="text-espresso font-semibold">Prime Wood Products</strong> at our own factory in Perumbavoor, Kerala, for furniture manufacturers, interior designers, architects, builders, modular kitchen fabricators and timber dealers.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#catalog" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gurjan text-white font-semibold text-sm hover:bg-gurjanDark transition-colors shadow-sm">
+              <a id="heroCta1" href="#catalog" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gurjan text-white font-semibold text-sm hover:bg-gurjanDark transition-colors shadow-sm">
                 <span>Explore Products</span>
                 <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
               </a>
-              <a href="#export" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-flame text-espresso font-semibold text-sm hover:bg-amber-400 transition-colors shadow-sm">
+              <a id="heroCta2" href="#export" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-flame text-espresso font-semibold text-sm hover:bg-amber-400 transition-colors shadow-sm">
                 <i data-lucide="globe-2" class="w-4 h-4"></i>
                 <span>Export Enquiries</span>
               </a>
@@ -2606,5 +2617,49 @@
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?vis.add(x.target):vis.delete(x.target)});req()},{rootMargin:'10% 0px'});
   hs.forEach(function(h){io.observe(h)});addEventListener('scroll',req,{passive:true});addEventListener('resize',req)})();</script>
+<script>(function(){
+  var P={
+   general:{label:'Everyone'},
+   architect:{label:'Architect / Designer',eyebrow:'For architects &amp; interior designers',title:'Specify plywood with <span class="brand-text">confidence.</span>',lead:'IS 303 MR and BWR Grade with &plusmn;0.5&nbsp;mm tolerance on every thickness, in Semi-Hardwood, Alternate and Full Red, with Okuma or Gurjan faces. Everything you need to write it into a specification.',c1:['See specifications','#specs'],c2:['Compare standards','#standards']},
+   furniture:{label:'Furniture maker',eyebrow:'For furniture manufacturers',title:'Consistent sheets for your <span class="brand-text">production line.</span>',lead:'Semi-Hardwood, Alternate and Full Red Hardwood cores from 6 to 19&nbsp;mm, &plusmn;0.5&nbsp;mm on every thickness, made in our own factory in Perumbavoor, Kerala.',c1:['Browse the range','#catalog'],c2:['Request a quote','#order']},
+   kitchen:{label:'Kitchen fabricator',eyebrow:'For modular kitchen fabricators',title:'BWR Grade for kitchens and <span class="brand-text">wet areas.</span>',lead:'Chemically dipped BWR Grade plywood to IS 303, protected against borer and termite, for carcasses, under-sink units and humid rooms.',c1:['See BWR Grade','#catalog','bwr'],c2:['Kitchen guide','#kitchen-guide']},
+   dealer:{label:'Dealer / Builder',eyebrow:'For timber dealers &amp; builders',title:'Every grade and thickness, <span class="brand-text">by the load.</span>',lead:'MR and BWR Grade in 12 variants from 6 to 19&nbsp;mm. Send us your mix of grades, faces and thicknesses and we&rsquo;ll quote for the whole lot.',c1:['Request a quote','#order'],c2:['Browse the range','#catalog']},
+   importer:{label:'Importer',eyebrow:'For international buyers',title:'Indian plywood, shipped <span class="brand-text">FOB Cochin.</span>',lead:'20&nbsp;ft and 40&nbsp;ft containers that can mix grades, faces and thicknesses, with invoice, packing list, bill of lading and certificate of origin.',c1:['Export enquiry','#export'],c2:['Browse the range','#catalog']}
+  };
+  var K='ppcIntent',st={s:{},chosen:null,visits:0};
+  try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&v.s)st=v}catch(e){}
+  function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  st.visits=(st.visits||0)+1;
+  var q=new URLSearchParams(location.search),fq=(q.get('for')||q.get('utm_campaign')||'').toLowerCase(),fromUrl=null;
+  [['architect','architect'],['designer','architect'],['interior','architect'],['furniture','furniture'],['kitchen','kitchen'],['dealer','dealer'],['builder','dealer'],['export','importer'],['import','importer']].forEach(function(m){if(!fromUrl&&fq.indexOf(m[0])>-1)fromUrl=m[1]});
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(st.visits===1&&tz&&!/Calcutta|Kolkata/.test(tz)){st.s.importer=(st.s.importer||0)+3}
+  function top(){var b=null,m=2;for(var k in st.s){if(st.s[k]>m){m=st.s[k];b=k}}return b}
+  var active=fromUrl||st.chosen||top()||'general',why=fromUrl?'link':st.chosen?'chosen':active!=='general'?'auto':'';
+  var el=function(i){return document.getElementById(i)},orig={};
+  ['heroEyebrow','heroTitle','heroLead'].forEach(function(i){if(el(i))orig[i]=el(i).innerHTML});
+  ['heroCta1','heroCta2'].forEach(function(i){var a=el(i);if(a)orig[i]=[a.querySelector('span').innerHTML,a.getAttribute('href')]});
+  function setCta(id,c){var a=el(id);if(!a)return;a.querySelector('span').innerHTML=c[0];a.setAttribute('href',c[1]);a.dataset.pfilter=c[2]||''}
+  function basketN(){var b=el('basketCountBadge');return b?parseInt(b.textContent,10)||0:0}
+  function apply(k,anim){var p=P[k]||P.general;
+    if(k==='general'){['heroEyebrow','heroTitle','heroLead'].forEach(function(i){if(el(i))el(i).innerHTML=orig[i]});setCta('heroCta1',orig.heroCta1);setCta('heroCta2',orig.heroCta2)}
+    else{el('heroEyebrow').innerHTML=p.eyebrow;el('heroTitle').innerHTML=p.title;el('heroLead').innerHTML=p.lead;setCta('heroCta1',p.c1);setCta('heroCta2',p.c2)}
+    var n=basketN();if(n>0)setCta('heroCta1',['Finish your quote ('+n+')','#order']);
+    if(anim)['heroEyebrow','heroTitle','heroLead'].forEach(function(i){var e=el(i);if(e){e.classList.remove('intent-swap');void e.offsetWidth;e.classList.add('intent-swap')}});
+    [].forEach.call(document.querySelectorAll('#intentBar [data-intent]'),function(b){b.setAttribute('aria-pressed',b.dataset.intent===k?'true':'false')});
+    var note=el('intentNote');if(note){note.innerHTML=k==='general'?'':(why==='auto'?'Suggested from what you looked at last time. ':'')+'<button type="button" id="intentReset">Show everything</button>';var r=el('intentReset');if(r)r.onclick=function(){st.chosen=null;st.s={};save();why='';apply('general',true)}}}
+  var cta=el('heroCta2');var host=cta&&cta.parentNode;
+  if(host){var bar=document.createElement('div');bar.id='intentBar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Show this page for');
+    var h='<span class="il">I&rsquo;m a</span>';['architect','furniture','kitchen','dealer','importer'].forEach(function(k){h+='<button type="button" data-intent="'+k+'" aria-pressed="false">'+P[k].label+'</button>'});
+    bar.innerHTML=h+'<div id="intentNote" aria-live="polite"></div>';host.parentNode.insertBefore(bar,host.nextSibling);
+    bar.addEventListener('click',function(e){var b=e.target.closest('[data-intent]');if(!b)return;var k=b.dataset.intent;if(st.chosen===k){st.chosen=null;k='general'}else st.chosen=k;why='chosen';save();apply(k,true)})}
+  document.addEventListener('click',function(e){var a=e.target.closest('#heroCta1,#heroCta2');if(a&&a.dataset.pfilter){setTimeout(function(){var f=document.querySelector('button[data-filter="'+a.dataset.pfilter+'"]');f&&f.click()},400)}
+    var f=e.target.closest('button[data-filter="bwr"]');if(f&&e.isTrusted){st.s.kitchen=(st.s.kitchen||0)+1;save()}});
+  var map={'kitchen-guide':'kitchen',export:'importer',specs:'architect',standards:'architect',catalog:'furniture',order:'dealer'},timers={};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){var id=x.target.id;if(x.isIntersecting){timers[id]=setTimeout(function(){st.s[map[id]]=(st.s[map[id]]||0)+1;save()},5000)}else clearTimeout(timers[id])})},{threshold:.35});
+    Object.keys(map).forEach(function(id){var s=el(id);s&&io.observe(s)})}
+  save();apply(active,false);
+  var badge=el('basketCountBadge');if(badge&&window.MutationObserver)new MutationObserver(function(){var c=document.querySelector('#intentBar [aria-pressed="true"]');apply(c?c.dataset.intent:active,false)}).observe(badge,{childList:true,characterData:true,subtree:true});
+})();</script>
 </body>
 </html>
