@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth glass-on glass-auto">
+<html lang="en" class="scroll-smooth style-brutal glass-off">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -54,6 +54,42 @@
     @keyframes introOut{to{opacity:0;visibility:hidden}}
     #introSplash.done{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
     @media (prefers-reduced-motion: reduce){#introSplash{display:none}}
+
+    
+    /* ===== Tactile Brutalism ===== */
+    html.style-brutal{--ink:#0E1B3A;--paper:#F6F4EE}
+    html.style-brutal body{background-color:var(--paper)!important;background-image:
+      linear-gradient(rgba(14,27,58,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(14,27,58,.09) 1px,transparent 1px),
+      linear-gradient(rgba(14,27,58,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(14,27,58,.035) 1px,transparent 1px);
+      background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-attachment:fixed}
+    html.style-brutal body *:not(img):not(svg):not(svg *){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+    html.style-brutal :is(.backdrop-blur-md,.backdrop-blur-sm,.backdrop-blur){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    /* light sections: transparent over the grid, crisp dividers */
+    html.style-brutal section:is(.bg-white,.bg-alabaster),html.style-brutal section[class*="bg-parchment"],html.style-brutal section.bg-orange-50\/70{background-color:transparent!important}
+    html.style-brutal section{border-bottom:1px solid var(--ink)!important}
+    /* every bordered element in light areas gets a sharp 1px ink line */
+    html.style-brutal :is(.border,.border-sand,.border-b,.border-t,.border-orange-100):not(.border-white\/10):not(.border-white\/20){border-color:var(--ink)!important}
+    html.style-brutal :is(.bg-white.rounded-2xl,.rounded-2xl.bg-white,.rounded-xl.bg-white){background:#fff!important;border:1px solid var(--ink)!important}
+    html.style-brutal :is(.bg-parchment,.bg-parchment\/60){background:#fff!important}
+    /* tactile: hard offset on hover / press, no blur */
+    html.style-brutal :is(.bg-white.rounded-2xl,.rounded-2xl.bg-white){transition:transform .12s ease,box-shadow .12s ease!important}
+    @media (hover:hover){html.style-brutal :is(.bg-white.rounded-2xl,.rounded-2xl.bg-white):hover{transform:translate(-3px,-3px)!important;box-shadow:5px 5px 0 var(--ink)!important}}
+    html.style-brutal :is(a,button)[class*="rounded"]{border:1px solid var(--ink);transition:transform .08s ease,box-shadow .08s ease!important}
+    html.style-brutal :is(a,button)[class*="px-"][class*="py-"]:hover{box-shadow:3px 3px 0 var(--ink)!important;transform:translate(-2px,-2px)}
+    html.style-brutal :is(a,button)[class*="px-"][class*="py-"]:active{box-shadow:none!important;transform:translate(0,0)}
+    /* dark sections: white hairlines */
+    html.style-brutal :is(.bg-white\/5,.bg-white\/10){background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.85)!important}
+    html.style-brutal :is(.border-white\/10,.border-white\/20){border-color:rgba(255,255,255,.85)!important}
+    /* header */
+    html.style-brutal header.sticky{background:#fff!important;border-bottom:2px solid var(--ink)!important}
+    /* high-contrast text */
+    html.style-brutal :is(.text-slate-500,.text-slate-600,.text-stone-500,.text-stone-600){color:#1E293B!important}
+    html.style-brutal .text-slate-400{color:#334155!important}
+    html.style-brutal :is(h1,h2,h3){letter-spacing:-.01em}
+    html.style-brutal :focus-visible{outline:2px solid #F7941D!important;outline-offset:2px}
+    html.style-brutal #glassAmbient{display:none!important}
+    html.style-brutal #glassToggle{background:#fff;border:1px solid var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+    @media (prefers-reduced-motion: reduce){html.style-brutal *{transition:none!important}}
 
     /* ===== Liquid Glass ===== */
     :root{--ga:.62;--gd:.10;--gblur:18px;--gsat:170%}
@@ -174,12 +210,13 @@
 </head>
 <body class="antialiased selection:bg-flame/30 selection:text-espresso overflow-x-hidden">
   <div id="glassAmbient" aria-hidden="true"></div>
-  <button id="glassToggle" type="button" aria-label="Glass effect: On. Tap to change"><span class="gdot"></span><span id="glassLbl">Glass: On</span></button>
-  <script>(function(){var h=document.documentElement,modes=['on','soft','off'],names={on:'On',soft:'Soft',off:'Off'},m='on';
-  try{var v=localStorage.getItem('ppcGlass');if(modes.indexOf(v)>-1)m=v}catch(e){}
-  function apply(x){h.classList.remove('glass-on','glass-soft','glass-off');h.classList.add('glass-'+x);if(x!=='on')h.classList.remove('glass-auto');else h.classList.add('glass-auto');
-   var l=document.getElementById('glassLbl'),b=document.getElementById('glassToggle');if(l)l.textContent='Glass: '+names[x];if(b)b.setAttribute('aria-label','Glass effect: '+names[x]+'. Tap to change')}
-  apply(m);document.getElementById('glassToggle').addEventListener('click',function(){m=modes[(modes.indexOf(m)+1)%3];apply(m);try{localStorage.setItem('ppcGlass',m)}catch(e){}})})();</script>
+  <button id="glassToggle" type="button" aria-label="Glass effect: On. Tap to change"><span class="gdot"></span><span id="glassLbl">Style: Brutal</span></button>
+  <script>(function(){var h=document.documentElement,modes=['brutal','glass','classic'],names={brutal:'Brutal',glass:'Glass',classic:'Classic'},m='brutal';
+  try{var v=localStorage.getItem('ppcStyle');if(modes.indexOf(v)>-1)m=v}catch(e){}
+  function apply(x){h.classList.remove('style-brutal','glass-on','glass-soft','glass-off','glass-auto');
+   if(x==='brutal')h.classList.add('style-brutal','glass-off');else if(x==='glass')h.classList.add('glass-on','glass-auto');else h.classList.add('glass-off');
+   var l=document.getElementById('glassLbl'),b=document.getElementById('glassToggle');if(l)l.textContent='Style: '+names[x];if(b)b.setAttribute('aria-label','Site style: '+names[x]+'. Tap to change')}
+  apply(m);document.getElementById('glassToggle').addEventListener('click',function(){m=modes[(modes.indexOf(m)+1)%3];apply(m);try{localStorage.setItem('ppcStyle',m)}catch(e){}})})();</script>
 
   <div id="introSplash" aria-hidden="true">
     <div class="il"><img id="introLogo" alt=""></div>
