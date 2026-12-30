@@ -58,6 +58,55 @@
     
     
     
+    /* ===== Calm modes: Focus & Evening ===== */
+    #modeToggle{position:fixed;bottom:20px;z-index:45;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px!important;font:600 12px/1 'Lora',Georgia,serif;color:#0E1B3A;background:#FFFDF9;border:1px solid #E9DFD0;cursor:pointer}
+    #modeToggle:focus-visible{outline:3px solid #F7941D;outline-offset:2px}
+    @media (max-width:1023px){#modeToggle{bottom:calc(84px + env(safe-area-inset-bottom))}}
+    /* FOCUS: calm, no motion, no decoration */
+    html.mode-focus *,html.mode-focus *::before,html.mode-focus *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    html.mode-focus :is(#filmGrain,#glassAmbient,#siteWatermark,#introSplash){display:none!important}
+    html.mode-focus section.grain-subtle>div.blur-3xl{display:none!important}
+    html.mode-focus body{background:#F8F5EF!important}
+    html.mode-focus :is(.text-espresso){color:#2E2925!important}
+    html.mode-focus :is(.text-bark){color:#57504A!important}
+    html.mode-focus :is(main,section) :is(h1,h2){--kw:650!important;--kl:-0.01em!important}
+    html.mode-focus img{filter:saturate(.85)}
+    html.mode-focus :is(#export,#about,section[aria-label="Key product features"],.bento .b-hero)::after{display:none}
+    /* EVENING: warm, dim, lower contrast, no motion */
+    html.mode-evening{color-scheme:dark}
+    html.mode-evening *,html.mode-evening *::before,html.mode-evening *::after{animation:none!important;transition:none!important}
+    html.mode-evening :is(#filmGrain,#glassAmbient,#introSplash){display:none!important}
+    html.mode-evening #siteWatermark{opacity:.05!important}
+    html.mode-evening body{background:#1C1714!important;color:#D9CBB7}
+    html.mode-evening body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:rgba(255,140,40,.05);mix-blend-mode:multiply}
+    html.mode-evening body :is(section,header,footer,nav#mobileNav){background:#1C1714!important;border-color:#3A3029!important}
+    html.mode-evening body section.grain-subtle>div.blur-3xl{opacity:.25}
+    html.mode-evening body :is(.bg-white,.bg-alabaster,.bg-parchment,.bg-orange-50,.bg-red-50,.bg-blue-50,[class*="bg-white/8"],[class*="bg-alabaster/"],[class*="bg-parchment/"],[class*="bg-orange-50/"],.bento>.bt){background:#26201B!important;border-color:#3A3029!important;box-shadow:none!important}
+    html.mode-evening body .bento .b-hero{background:#5A2A14!important}
+    html.mode-evening body :is(.border-sand,.border,.border-b,.border-t,.border-orange-100){border-color:#3A3029!important}
+    html.mode-evening body :is(.text-espresso,h1,h2,h3,h4,strong){color:#E6D8C4!important}
+    html.mode-evening body :is(.text-bark,p,li,td,dd,label){color:#C4B49F}
+    html.mode-evening body .text-bark{color:#BBAA94!important}
+    html.mode-evening body :is(.text-gurjan,.text-flameDark,.text-flame,.text-ruby,.brand-text){color:#E39A63!important;-webkit-text-fill-color:#E39A63!important;background:none!important}
+    html.mode-evening body .brand-script{filter:saturate(.7) brightness(1.15)}
+    html.mode-evening body :is(.bg-gurjan,.bg-flame,.bg-gurjanDark,.bg-forest){background:#A9532A!important;color:#FFF1E2!important}
+    html.mode-evening body :is(.bg-gurjan,.bg-flame,.bg-forest) *{color:#FFF1E2!important}
+    html.mode-evening body .bg-espresso{background:#0F0C0A!important;border-color:#3A3029!important}
+    html.mode-evening body :is(#export,#about,section[aria-label="Key product features"]){background:#241D18!important}
+    html.mode-evening body :is(#export,#about,section[aria-label="Key product features"])::after{display:none}
+    html.mode-evening body :is(input,select,textarea){background:#1C1714!important;color:#E6D8C4!important;border-color:#4A3D33!important}
+    html.mode-evening body ::placeholder{color:#8F806E}
+    html.mode-evening body img{filter:brightness(.82) sepia(.12)}
+    html.mode-evening body :is(#glassToggle,#modeToggle){background:#26201B!important;color:#E6D8C4!important;border-color:#3A3029!important;box-shadow:none!important}
+    html.mode-evening body #thumbBar{background:rgba(28,23,20,.96)!important;border-top-color:#3A3029!important}
+    html.mode-evening body #thumbBar :is(a,button){color:#C4B49F}
+    html.mode-evening body #thumbBar .tq .tqc{background:#A9532A;border-color:#1C1714}
+    html.mode-evening body #thumbSheet{background:#221C18}
+    html.mode-evening body #thumbSheet .grid2 a{background:#2A231E;border-color:#3A3029;color:#E6D8C4}
+    html.mode-evening body :is(main,section) :is(h1,h2){--kw:600!important;--kl:-0.01em!important}
+    html.mode-evening body #intentBar button{background:#26201B;border-color:#3A3029;color:#D9CBB7}
+    html.mode-evening body #intentBar button[aria-pressed="true"]{background:#A9532A;border-color:#A9532A;color:#FFF1E2}
+    html.mode-evening :focus-visible{outline-color:#E39A63!important}
     /* ===== Thumb-zone mobile navigation ===== */
     #thumbBar,#thumbSheet,#thumbScrim{display:none}
     @media (max-width:1023px){
@@ -355,6 +404,11 @@
       section[aria-label="Key product features"] li:hover svg { transform: perspective(200px) rotateY(360deg) scale(1.2); }
     }
 </style>
+<script>(function(){var m='auto';try{var v=localStorage.getItem('ppcMode');if(v)m=v}catch(e){}
+ var h=new Date().getHours(),dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches,r=m;
+ if(m==='auto')r=(h>=19||h<6||dark)?'evening':'standard';
+ document.documentElement.classList.add('mode-'+r);document.documentElement.dataset.mode=m;})();
+</script>
 </head>
 <body class="antialiased selection:bg-flame/30 selection:text-espresso overflow-x-hidden">
   <div id="glassAmbient" aria-hidden="true"></div>
@@ -401,6 +455,22 @@
    if(x==='bento')h.classList.add('style-bento','glass-off');else if(x==='brutal')h.classList.add('style-brutal','glass-off');else if(x==='glass')h.classList.add('glass-on','glass-auto');else h.classList.add('glass-off');
    var l=document.getElementById('glassLbl'),b=document.getElementById('glassToggle');if(l)l.textContent='Style: '+names[x];if(b)b.setAttribute('aria-label','Site style: '+names[x]+'. Tap to change')}
   apply(m);document.getElementById('glassToggle').addEventListener('click',function(){m=modes[(modes.indexOf(m)+1)%4];apply(m);try{localStorage.setItem('ppcStyle',m)}catch(e){}})})();</script>
+  <button id="modeToggle" type="button" aria-label="Reading mode"><span aria-hidden="true">&#9790;</span><span id="modeLbl">Mode: Auto</span></button>
+  <script>(function(){var h=document.documentElement,modes=['auto','standard','focus','evening'],names={auto:'Auto',standard:'Standard',focus:'Focus',evening:'Evening'},m=h.dataset.mode||'auto';
+ var b=document.getElementById('modeToggle'),l=document.getElementById('modeLbl'),g=document.getElementById('glassToggle'),saved=null;
+ function resolved(x){if(x!=='auto')return x;var hr=new Date().getHours(),dk=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;return(hr>=19||hr<6||dk)?'evening':'standard'}
+ function apply(x){var r=resolved(x);h.classList.remove('mode-standard','mode-focus','mode-evening');h.classList.add('mode-'+r);
+  if(r==='evening'){if(saved===null){saved=['style-bento','style-brutal','glass-on','glass-soft','glass-auto','glass-off'].filter(function(c){return h.classList.contains(c)})}
+    h.classList.remove('style-bento','style-brutal','glass-on','glass-soft','glass-auto');h.classList.add('glass-off');if(g)g.style.display='none'}
+  else{if(saved){h.classList.remove('glass-off');saved.forEach(function(c){h.classList.add(c)});saved=null}if(g)g.style.display=''}
+  var t=names[x]+(x==='auto'?' ('+names[r]+')':'');l.textContent='Mode: '+t;b.setAttribute('aria-label','Reading mode: '+t+'. Tap to change');place()}
+ function place(){var gv=g&&g.style.display!=='none'&&g.getClientRects().length>0;b.style.left=gv?(g.getBoundingClientRect().right+8)+'px':'12px'}
+ apply(m);b.addEventListener('click',function(){m=modes[(modes.indexOf(m)+1)%4];h.dataset.mode=m;try{localStorage.setItem('ppcMode',m)}catch(e){}apply(m)});
+ if(g)g.addEventListener('click',function(){setTimeout(place,30)});addEventListener('resize',place);
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(m==='auto')apply(m)});
+})();
+</script>
+
 
   <div id="introSplash" aria-hidden="true">
     <div class="il"><img id="introLogo" alt=""></div>
