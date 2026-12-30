@@ -199,6 +199,27 @@
     #glassToggle:focus-visible{outline:3px solid #F7941D;outline-offset:2px}
     #glassToggle .gdot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#1E5BBF,#F7941D)}
     html.glass-off #glassToggle .gdot{background:#94a3b8}
+    /* ===== Glass + Brutal mix (Glass style) ===== */
+    html.glass-on #glassAmbient,html.glass-soft #glassAmbient{background-image:
+      linear-gradient(rgba(14,27,58,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(14,27,58,.10) 1px,transparent 1px),
+      linear-gradient(rgba(14,27,58,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(14,27,58,.04) 1px,transparent 1px),
+      radial-gradient(38vmax 38vmax at 12% 18%,rgba(30,91,191,.24),transparent 70%),
+      radial-gradient(34vmax 34vmax at 88% 30%,rgba(247,148,29,.24),transparent 70%),
+      radial-gradient(40vmax 40vmax at 30% 85%,rgba(200,40,46,.15),transparent 70%),
+      radial-gradient(36vmax 36vmax at 80% 90%,rgba(22,71,143,.2),transparent 70%)!important;
+      background-size:120px 120px,120px 120px,24px 24px,24px 24px,auto,auto,auto,auto!important}
+    :is(html.glass-on,html.glass-soft) body *:not(img):not(svg):not(svg *):not(#introSplash *){border-radius:0!important}
+    :is(html.glass-on,html.glass-soft) :is(.bg-white.rounded-2xl,.rounded-2xl.bg-white,.rounded-2xl.border-sand.bg-white,.rounded-xl.bg-white.border-sand,.bento>.bt){
+      border:1px solid #0E1B3A!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),4px 4px 0 rgba(14,27,58,.85)!important;transition:transform .12s ease,box-shadow .12s ease!important}
+    @media (hover:hover){:is(html.glass-on,html.glass-soft) :is(.bg-white.rounded-2xl,.rounded-2xl.bg-white,.bento>.bt):hover{transform:translate(-3px,-3px)!important;box-shadow:inset 0 1px 0 #fff,7px 7px 0 #0E1B3A!important}}
+    :is(html.glass-on,html.glass-soft) .bento>.bt:not(.b-hero){background-color:rgba(255,255,255,var(--ga))!important;-webkit-backdrop-filter:blur(var(--gblur)) saturate(var(--gsat));backdrop-filter:blur(var(--gblur)) saturate(var(--gsat))}
+    :is(html.glass-on,html.glass-soft) :is(.bg-white\/5.border-white\/10,.bg-white\/10){border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),4px 4px 0 rgba(0,0,0,.45)!important}
+    :is(html.glass-on,html.glass-soft) :is(a,button)[class*="px-"][class*="py-"]{border:1px solid #0E1B3A}
+    :is(html.glass-on,html.glass-soft) :is(a,button)[class*="px-"][class*="py-"]:active{transform:translate(2px,2px)}
+    :is(html.glass-on,html.glass-soft) header.sticky{border-bottom:2px solid #0E1B3A!important}
+    :is(html.glass-on,html.glass-soft) section{border-bottom:1px solid rgba(14,27,58,.5)!important}
+    :is(html.glass-on,html.glass-soft) #glassToggle{border:1px solid #0E1B3A;box-shadow:3px 3px 0 #0E1B3A}
     /* accessibility: honour OS settings */
     @media (prefers-reduced-transparency: reduce){html.glass-auto #glassAmbient{display:none!important}
       html.glass-auto :is(.bg-white.rounded-2xl,.rounded-2xl.bg-white,header.sticky){background-color:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
