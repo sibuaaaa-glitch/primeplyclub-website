@@ -58,6 +58,34 @@
     
     
     
+    /* ===== Factory tile restyle: midnight & gold ===== */
+    body .bento .b-hero{background-color:#0A1330!important;background-image:
+      radial-gradient(120% 90% at 0% 0%,rgba(30,91,191,.55),transparent 55%),
+      radial-gradient(90% 80% at 100% 100%,rgba(247,148,29,.28),transparent 60%),
+      radial-gradient(60% 60% at 70% 20%,rgba(120,80,220,.22),transparent 70%),
+      linear-gradient(160deg,#0A1330,#101E4A 55%,#0A1330)!important;
+      background-size:180% 180%,160% 160%,140% 140%,100% 100%!important;animation:auroraShift 18s ease-in-out infinite alternate!important;
+      border:1px solid rgba(242,196,109,.45)!important;color:#F4F1EA!important}
+    @keyframes auroraShift{0%{background-position:0% 0%,100% 100%,60% 20%,0 0}100%{background-position:40% 30%,60% 70%,20% 60%,0 0}}
+    body .bento .b-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+      background-image:linear-gradient(rgba(242,196,109,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,196,109,.07) 1px,transparent 1px);background-size:28px 28px;
+      -webkit-mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%);mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%)}
+    body .bento .b-hero>*{position:relative;z-index:1}
+    body .bento .b-hero .tag{color:#F2C46D!important;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid rgba(242,196,109,.4);border-radius:999px;background:rgba(242,196,109,.08);width:max-content}
+    body .bento .b-hero .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#F2C46D;box-shadow:0 0 10px #F2C46D}
+    body .bento .b-hero svg{color:#F2C46D!important;filter:drop-shadow(0 0 10px rgba(242,196,109,.45));max-height:140px}
+    body .bento .b-hero svg path{stroke-dasharray:420;stroke-dashoffset:0;animation:drawLine 2.6s cubic-bezier(.6,.1,.2,1) .3s both}
+    body .bento .b-hero svg path:nth-child(4){animation:drawLine 2.6s .3s both,smoke 3s ease-in-out 3s infinite}
+    @keyframes drawLine{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+    @keyframes smoke{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.35;transform:translateY(-3px)}}
+    body .bento .b-hero h3{color:#FFFFFF!important;font-size:1.6rem}
+    body .bento .b-hero h3 .hl{background:linear-gradient(90deg,#F2C46D,#F7941D);-webkit-background-clip:text;background-clip:text;color:transparent}
+    body .bento .b-hero p{color:#C5D0EC!important}
+    html.style-brutal body .bento .b-hero{border:1px solid #0E1B3A!important}
+    html.mode-evening body .bento .b-hero{background-color:#14110F!important;background-image:radial-gradient(100% 80% at 0% 0%,rgba(169,83,42,.35),transparent 60%),linear-gradient(160deg,#1A1512,#231B16)!important;border-color:#3A3029!important}
+    html.mode-evening body .bento .b-hero h3 .hl{background:none;color:#E39A63}
+    html.mode-evening body .bento .b-hero svg{filter:none}
+    @media (prefers-reduced-motion: reduce){body .bento .b-hero,body .bento .b-hero svg path{animation:none!important}}
     /* ===== Calm modes: Focus & Evening ===== */
     #modeToggle{position:fixed;bottom:20px;z-index:45;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px!important;font:600 12px/1 'Lora',Georgia,serif;color:#0E1B3A;background:#FFFDF9;border:1px solid #E9DFD0;cursor:pointer}
     #modeToggle:focus-visible{outline:3px solid #F7941D;outline-offset:2px}
@@ -650,7 +678,7 @@
             <svg viewBox="0 0 240 120" aria-hidden="true" style="color:#FFE9D6"><g stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 100h200"/><path d="M34 100V58l30-18v18l30-18v18l30-18v60"/><path d="M124 100V44h52v56"/><path d="M188 100V30h14v70"/>
               <path d="M190 22c4-6 10-6 14-12"/><path d="M44 78h10M74 78h10M104 78h10M136 60h12M156 60h12M136 78h12M156 78h12"/></g></svg>
-            <div><h3>Made in our own factory at Perumbavoor, Kerala</h3><p>For furniture manufacturers, interior designers and architects, with every sheet from our own press line.</p></div>
+            <div><h3>Made in our own factory at <span class="hl">Perumbavoor, Kerala</span></h3><p>For furniture manufacturers, interior designers and architects, with every sheet from our own press line.</p></div>
           </div>
           <div class="bt b-tall">
             <span class="tag">Grades</span>
